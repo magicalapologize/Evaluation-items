@@ -11,7 +11,7 @@
   const MAX_LOCAL_RECORDS = 5;
   const PRODUCT_IDS = new Set([
     "solo-business", "love-personality", "workplace-madness",
-    "three-kingdoms-advisor", "historical-emperor",
+    "three-kingdoms-advisor", "three-kingdoms-general", "historical-emperor",
     "historical-heroines", "cultivation-protagonist",
     "talent-career", "love-simulation", "seven-sins",
     "socialization-degree", "talent-discovery", "mbti-ideal-type"
@@ -21,6 +21,7 @@
     "cultivation-protagonist": "/tests/cultivation-protagonist/",
     "love-personality": "/tests/love-personality/",
     "workplace-madness": "/tests/workplace-madness/",
+    "three-kingdoms-general": "/tests/three-kingdoms-general/",
     "three-kingdoms-advisor": "/tests/three-kingdoms-advisor/",
     "historical-emperor": "/tests/historical-emperor/",
     "historical-heroines": "/tests/historical-heroines/",

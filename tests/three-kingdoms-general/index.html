@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>测你是哪位三国人物 · 三国百将录｜云渡测评实验室</title>
+  <meta name="description" content="三国百将录 · 100位乱世群英人格测试。24 道情境选择，找出你的三国人物、六维倾向和最佳搭档。">
+  <meta name="yundu-product-id" content="three-kingdoms-general">
+  <meta name="theme-color" content="#191815">
+  <meta property="og:title" content="测你是哪位三国人物">
+  <meta property="og:image" content="https://magicassess.top/images/cards/three-kingdoms-general.webp">
+  <link rel="canonical" href="https://magicassess.top/tests/three-kingdoms-general/">
+  <link rel="icon" href="../../images/yundu-logo.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="../../" class="brand"><span>云渡</span>测评实验室</a><a href="/history/" data-history-link>测试记录 ↗</a></header>
+<main>
+  <section id="home" class="screen">
+    <div class="hero">
+      <img class="cover" src="../../images/cards/three-kingdoms-general.webp" alt="夕照下的关羽、赵云与诸葛亮">
+      <div class="hero-text">
+        <div class="edition">三国百将录 · 100位乱世群英人格测试</div>
+        <h1>测你是哪位<br><em>三国人物</em><i>百<br>将</i></h1>
+        <p class="lead">一封急报，四条去路。<br>如果身在乱世，你会怎么选？</p>
+        <div class="facts"><span>24 道情境题</span><span>约 5 分钟</span><span>6 维画像</span></div>
+        <form id="gate">
+          <label id="gate-label" for="access-code">输入测试码</label>
+          <input id="access-code" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="例如 WJ-XXXX-XXXX" maxlength="64">
+          <div role="alert" id="error"></div>
+          <button class="primary" id="start-btn">领命出征 <span>→</span></button>
+          <small id="hint">测试码见商品发货信息 · <a href="/member/">会员登录</a></small>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section id="scope" class="screen paper" hidden>
+    <div class="kicker">三国百将录　／　序章</div>
+    <h2>你想匹配哪些人物？</h2>
+    <p>只影响候选范围，凭喜好选择即可。</p>
+    <div id="ranges">
+      <button data-scope="all"><img src="/images/three-kingdoms-general/048.webp" alt="">全部人物<b>100 位　→</b></button>
+      <button data-scope="m"><img src="/images/three-kingdoms-general/006.webp" alt="">男性人物<b>80 位　→</b></button>
+      <button data-scope="f"><img src="/images/three-kingdoms-general/065.webp" alt="">女性人物<b>20 位　→</b></button>
+    </div>
+  </section>
+  <section id="quiz" class="screen paper" hidden>
+    <div class="kicker"><span id="chapter"></span><span id="counter"></span></div>
+    <progress max="24" value="1" aria-label="答题进度"></progress>
+    <h2 id="question" aria-live="polite"></h2>
+    <div id="options"></div>
+    <button id="prev" class="link"></button>
+  </section>
+  <section id="result" class="screen" hidden>
+    <article class="identity">
+      <img id="portrait" alt="">
+      <div><div class="kicker" id="number"></div><h1 id="name"></h1><strong id="subtitle"></strong><div id="tags"></div></div>
+    </article>
+    <article class="paper"><h2 id="quote"></h2><p id="reason"></p></article>
+    <article class="paper bio">
+      <h2>人物小传</h2>
+      <p id="life-years"></p>
+      <dl id="bio-text"></dl>
+    </article>
+    <article class="paper"><div class="kicker" id="meta"></div><h2>六维人物画像</h2>
+      <div class="chart"><canvas id="radar" width="600" height="540" aria-hidden="true"></canvas><div id="scores"></div></div>
+      <small>分值表示本次答卷中各倾向的相对强弱，不代表能力排名。</small>
+    </article>
+    <div id="sections"></div>
+    <div id="actions">
+      <button id="save" class="primary">保存报告</button><button id="copy">复制摘要</button>
+      <button id="restart-btn">重新测试</button><button id="cashback-btn">好评返现</button>
+    </div>
+    <p role="status" id="notice"></p><p id="disclaimer"></p>
+  </section>
+</main>
+<dialog id="poster"><form method="dialog"><strong>长按图片保存，或下载报告</strong><button aria-label="关闭">×</button></form><a download="三国百将录.png" id="download">下载 PNG ↓</a><img id="preview" alt="三国人物分享长图"></dialog>
+<dialog id="reward"><form method="dialog"><strong>好评返现</strong><button aria-label="关闭">×</button></form><p>五星好评，带 3 张截图、15 字以上，可返 1 元。截图发给店铺客服即可，活动以店铺实际说明为准。</p><img src="../../assets/images/wechat-qr.webp" alt="店铺客服微信二维码"></dialog>
+<script src="../../assets/js/member-auth.js"></script>
+<script src="../../assets/js/test-history.js?v=20261220"></script>
+<script src="../../assets/js/history-replay.js"></script>
+<script type="module" src="app.mjs"></script>
+</body></html>

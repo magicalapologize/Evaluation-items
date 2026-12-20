@@ -46,3 +46,17 @@ test("MBTI理想型码只可进入自身产品", async () => {
   const cross = await worker.fetch(request({ productId: "love-personality", code: "MB-TEST-ONLY" }), env(database));
   assert.equal(cross.status, 403);
 });
+
+test("三国人物只接受自己的启用码，与谋士隔离", async () => {
+  const productId = "three-kingdoms-general";
+  const rows = [
+    {product_id: productId, code: "CURRENT", enabled: 1},
+    {product_id: productId, code: "OFF", enabled: 0},
+    {product_id: "three-kingdoms-advisor", code: "OTHER", enabled: 1}
+  ];
+  for (const [code,status] of [["CURRENT",200],["OFF",403],["OTHER",403],["WRONG",403]]) {
+    const res = await worker.fetch(request({productId,code}),env(rows));
+    assert.equal(res.status,status);
+    assert.equal(res.headers.get("Cache-Control"),"no-store");
+  }
+});
