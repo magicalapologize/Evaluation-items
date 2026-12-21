@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://magicassess.top/images/cards/three-kingdoms-general.webp">
   <link rel="canonical" href="https://magicassess.top/tests/three-kingdoms-general/">
   <link rel="icon" href="../../images/yundu-logo.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><a href="../../" class="brand"><span>云渡</span>测评实验室</a><a href="/history/" data-history-link>测试记录 ↗</a></header>
@@ -76,8 +76,13 @@
 </main>
 <dialog id="poster"><form method="dialog"><strong>长按图片保存，或下载报告</strong><button aria-label="关闭">×</button></form><a download="三国百将录.png" id="download">下载 PNG ↓</a><img id="preview" alt="三国人物分享长图"></dialog>
 <dialog id="reward"><form method="dialog"><strong>好评返现</strong><button aria-label="关闭">×</button></form><p>五星好评，带 3 张截图、15 字以上，可返 1 元。截图发给店铺客服即可，活动以店铺实际说明为准。</p><img src="../../assets/images/wechat-qr.webp" alt="店铺客服微信二维码"></dialog>
+<dialog id="picker" aria-labelledby="picker-title">
+  <form method="dialog"><strong id="picker-title">选择人物</strong><button aria-label="关闭">×</button></form>
+  <small>预览示例报告，不计入测试记录。</small>
+  <div id="choices"></div>
+</dialog>
 <script src="../../assets/js/member-auth.js"></script>
 <script src="../../assets/js/test-history.js?v=20261220"></script>
 <script src="../../assets/js/history-replay.js"></script>
-<script type="module" src="app.mjs?v=review3"></script>
+<script type="module" src="app.mjs?v=4"></script>
 </body></html>

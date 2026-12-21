@@ -1,5 +1,6 @@
 import {productId,questions,match,report,people} from './model.mjs';
 import {makePoster,drawRadar} from './poster.mjs';
+import {isBackdoorCode,findAnswerSet} from '../../assets/js/test-backdoor-core.mjs';
 
 const $=id=>document.getElementById(id);
 const element=(tag,text)=>{
@@ -11,11 +12,20 @@ let scope='all',answers=[],index=0,current,person;
 const member=YunduMember.getMember().catch(()=>null);
 member.then(m=>{
   if(!location.search.includes('history='))document.querySelector('[data-history-link]').href=YunduHistory.historyHref(m);
-  $('access-code').hidden=Boolean(m?.active)&&!new URLSearchParams(location.search).has('review');
   if(!m?.active)return;
+  $('access-code').hidden=true;
   $('gate-label').textContent='云渡超级会员已解锁';
   $('start-btn').textContent='会员直接出征 →';
   $('hint').textContent=m.planLabel+' · '+YunduMember.formatExpiry(m);
+  const toggle=element('button','输入测试码');
+  toggle.id='member-code';
+  toggle.type='button';
+  toggle.onclick=()=>{
+    $('access-code').hidden=false;
+    $('access-code').focus();
+    toggle.remove();
+  };
+  $('hint').append(' ',toggle);
 });
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id);
@@ -26,8 +36,14 @@ $('gate').onsubmit=async e=>{
   $('error').textContent='';
   $('start-btn').disabled=true;
   try{
+    const code=$('access-code').value.trim();
+    if(isBackdoorCode(code.normalize('NFKC').replace(/[‐‑–—−]/g,'-'))){
+      $('access-code').value='';
+      $('access-code').blur();
+      openPicker();
+      return;
+    }
     if(!(await member)?.active){
-      const code=$('access-code').value.trim();
       if(!code){$('error').textContent='请输入商品发货信息里的测试码';return}
       const response=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productId,code})});
       const data=await response.json();
@@ -180,25 +196,26 @@ $('cashback-btn').onclick=()=>$('reward').showModal();
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
 YunduHistoryReplay.init(productId,render,()=>show('result'));
 
-async function enableReview(){
-  if(!new URLSearchParams(location.search).has('review'))return;
-  if(!['127.0.0.1','localhost'].includes(location.hostname)){
-    const response=await fetch('/api/three-kingdoms-review',{cache:'no-store',signal:AbortSignal.timeout(4000)});
-    if(!response.ok||(await response.json()).enabled!==true)return;
-  }
-  const config=document.createElement('meta');
-  config.name='yundu-backdoor-enabled';config.content='true';document.head.append(config);
-  await import('../../assets/js/test-backdoor.js');
-  YunduBackdoor.register(productId,{
-    getChoices:()=>people.map(p=>({key:p.id,label:p.name+' · '+p.type})),
-    choose(key){
-      if(!people.some(p=>p.id===key))return;
-      const found=YunduBackdoor.findAnswerSet({questionCount:24,target:key,getResultKey:a=>match(a).person.id});
-      if(!found)return;
-      scope='all';answers=found;finish();
-    }
-  });
-  $('access-code').hidden=false;
+// 仅展示示例报告，不进入正式答题或保存历史记录。
+function openPicker(){
+  $('choices').replaceChildren(...people.map(p=>{
+    const button=element('button',p.name+' · '+p.type);
+    button.onclick=()=>{
+      const sample=findAnswerSet({questionCount:questions.length,target:p.id,getResultKey:a=>match(a).person.id});
+      $('picker').close();
+      if(!sample){$('error').textContent='暂时无法生成这个人物的报告';return}
+      render(report(match(sample),crypto.randomUUID()));
+      $('restart-btn').textContent='换个人物';
+      $('restart-btn').onclick=()=>{
+        $('restart-btn').onclick=reset;
+        $('restart-btn').textContent='重新测试';
+        show('home');
+        openPicker();
+      };
+      show('result');
+    };
+    return button;
+  }));
+  $('picker').showModal();
+  $('picker').scrollTop=0;
 }
-$('start-btn').disabled=true;
-enableReview().catch(()=>{}).finally(()=>{$('start-btn').disabled=false});

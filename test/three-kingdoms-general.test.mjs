@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import history from '../assets/js/test-history.js';
+import {findAnswerSet} from '../assets/js/test-backdoor-core.mjs';
 const product='three-kingdoms-general', dir='tests/'+product+'/';
 const api=async()=>{
   assert.ok(existsSync(dir+'model.mjs'),'缺少三国人物计分模型');
@@ -32,6 +33,16 @@ test('百人、四阵营、独立文案和有效关系',async()=>{
     for (const name of [p.partner,p.rival])assert.ok(people.some(o=>o.name===name),name);
     assert.ok(existsSync('.'+p.image),p.image);
   }
+});
+test('人物预览不依赖网址参数，100 个示例报告都对应选中的人物',async()=>{
+ const {people,questions,match,report}=await api();
+ const app=readFileSync(dir+'app.mjs','utf8');
+ assert.doesNotMatch(app,/\.has\(['"]review['"]\)|\/api\/three-kingdoms-review/);
+ for(const p of people){
+   const answers=findAnswerSet({questionCount:questions.length,target:p.id,getResultKey:a=>match(a).person.id});
+   assert.ok(answers,p.name);
+   assert.equal(report(match(answers),'preview').result.name,p.name);
+ }
 });
 test('范围隔离、结果稳定、画像有区分且快照可保存',async()=>{
  const {match,report}=await api();
