@@ -105,7 +105,7 @@ export function match(answers,scope='all'){
   const [first,...others]=ranked(z,scope,answers,3);
   const person=first.person,similar=others.map(c=>c.person);
   const strongest=traits[z.slice(0,6).indexOf(Math.max(...z.slice(0,6)))];
-  const reason='综合 24 次选择，你的「'+strongest+'」倾向最突出，整体画像最接近'+person.name+'。';
+  const reason='从你在 24 道题里的选择来看，「'+strongest+'」是最突出的倾向，整体气质最接近'+person.name+'。';
   return {person,dimensions,scope,reason,similar,evidence:examples(answers,z,first.profile)};
 }
 export function report({person:p,dimensions,scope,reason,evidence,similar},attemptId){
@@ -120,7 +120,7 @@ export function report({person:p,dimensions,scope,reason,evidence,similar},attem
     const profile=vector(other.profile,5);
     const shared=dimensions.map((d,i)=>Math.min((d.value-65)/30,profile[i]));
     const trait=traits[shared.indexOf(Math.max(...shared))];
-    return section('你也像 · '+other.name,'你和'+other.name+'的相似之处在「'+trait+'」。'+other.strength);
+    return section('相似人物 · '+other.name,'你和'+other.name+'都偏向「'+trait+'」。'+other.strength);
   });
   return {schemaVersion:1,attemptId,productId,productTitle:title,createdAt:new Date().toISOString(),
     result:{name:p.name,subtitle:p.title+' · '+p.type,quote:p.quote,image:p.image},
@@ -128,7 +128,7 @@ export function report({person:p,dimensions,scope,reason,evidence,similar},attem
       ...evidence.map(({index,text,note})=>({label:'第 '+(index+1)+' 题 · '+questions[index].scene,title:note+'。',body:'「'+text+'」'}))],
     sections:[biography(p.name),section('你的优势',p.strength),section('容易踩的坑',p.risk),...parallels,
       section('最佳搭档 · '+partner.name,'你擅长'+styles[top(p)]+'，'+partner.name+'则能帮你'+styles[otherTop(partner)]+'。遇到难题时，可以试着这样分工。'),
-      section('宿命对手 · '+rival.name,'你们在「'+traits[gap]+'」上的取舍不同。'+(diff[gap]>0?'你':'对方')+'更想'+styles[gap]+'，'+(diff[gap]>0?'对方':'你')+'更想'+styles[diff[gap]>0?otherTop(rival):(gap===top(p)?otherTop(p):top(p))]+'。先谈妥优先顺序再行动。'),
+      section('取舍对照 · '+rival.name,'你和'+rival.name+'在「'+traits[gap]+'」上的取舍不同。'+(diff[gap]>0?'你':'对方')+'更想'+styles[gap]+'，'+(diff[gap]>0?'对方':'你')+'更想'+styles[diff[gap]>0?otherTop(rival):(gap===top(p)?otherTop(p):top(p))]+'。只是性格侧重不同，不代表真实历史关系。'),
       section('可以试试这三件事','',p.advice),section('给你的提醒',p.reminder)],
     disclaimer:'取材于三国历史与文学演绎，人物关系为性格类比。仅供娱乐与自我探索。'};
 }

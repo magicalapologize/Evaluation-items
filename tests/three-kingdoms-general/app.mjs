@@ -107,7 +107,7 @@ function render(snap){
     row.append(d.name,bar,element('b',d.value));
     return row;
   }));
-  const bio=snap.sections.find(s=>s.title==='人物小传');
+  const bio=snap.sections.find(s=>s.title==='人物介绍');
   if(!bio||bio.items.length!==4)throw Error('小传缺失');
   $('life-years').textContent=bio.body;
   $('bio-text').replaceChildren(...bio.items.map((line,i)=>{
@@ -115,15 +115,43 @@ function render(snap){
     entry.append(element('dt',['人物背景','主要经历','人物关系','参考出处'][i]),element('dd',line));
     return entry;
   }));
-  $('sections').replaceChildren(...snap.sections.filter(s=>s!==bio).map(s=>{
-    const section=element('article','');
-    section.className='paper';
-    section.append(element('h2',s.title));
-    if(s.body)section.append(element('p',s.body));
+  const rest=snap.sections.filter(s=>s!==bio);
+  const groupKey=s=>{
+    if(s.title==='你的优势'||s.title==='容易踩的坑')return 'personality';
+    if(s.title.startsWith('相似人物 · '))return 'similar';
+    if(s.title.startsWith('最佳搭档 · ')||s.title.startsWith('取舍对照 · '))return 'relations';
+    if(s.title==='可以试试这三件事'||s.title==='给你的提醒')return 'actions';
+    return null;
+  };
+  const groupTitle={personality:'性格解读',similar:'相似人物',relations:'关系参考',actions:'行动建议'};
+  const groups=[];
+  for(const item of rest){
+    const key=groupKey(item),last=groups.at(-1);
+    if(key&&last?.key===key)last.items.push(item);
+    else groups.push({key,items:[item]});
+  }
+  const renderBody=(card,s)=>{
+    if(s.body)card.append(element('p',s.body));
     if(s.items.length){
       const list=element('ol','');
       list.append(...s.items.map(item=>element('li',item)));
-      section.append(list);
+      card.append(list);
+    }
+  };
+  $('sections').replaceChildren(...groups.map(group=>{
+    const section=element('article','');
+    section.className='paper';
+    if(group.key){
+      section.append(element('h2',groupTitle[group.key]));
+      group.items.forEach(s=>{
+        const subTitle=group.key==='similar'?s.title.replace('相似人物 · ',''):s.title;
+        section.append(element('h3',subTitle));
+        renderBody(section,s);
+      });
+    }else{
+      const s=group.items[0];
+      section.append(element('h2',s.title));
+      renderBody(section,s);
     }
     return section;
   }));

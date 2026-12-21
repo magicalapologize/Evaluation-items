@@ -73,6 +73,8 @@ progress::-webkit-progress-value{background:var(--red)}
 #tags{gap:10px;margin-top:20px}
 #tags span{color:#ffdfa2;border:1px solid #d2ad6c7a;padding:3px 10px;font-size:13px}
 #result .paper{padding:26px 32px}
+#result .paper h3{font-size:16px;margin:18px 0 4px;color:var(--camp)}
+#result .paper h3:first-child{margin-top:8px}
 #evidence{display:grid;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid #dccbae}
 #evidence div{padding:10px 12px;background:#fff7e9;border-left:3px solid var(--camp)}
 #evidence b{display:block;color:var(--camp);font-size:13px}
@@ -89,6 +91,7 @@ li+li{margin-top:9px}
 #scores progress{margin:0}
 #result small{color:#735c48;margin-top:12px}
 #actions{grid-template-columns:1fr 1fr;gap:10px}
+#cashback-btn{grid-column:1/-1;min-height:38px;background:transparent;color:#b99f82;border:0;font-size:13px}
 #notice:empty{display:none}
 #disclaimer,#notice{text-align:center;font-size:13px;color:#d9c6ac}
 dialog{background:#27211b;color:#f7ead0;border:1px solid #856441;border-radius:12px;width:min(94vw,510px);max-height:90svh;padding:0 16px 16px;overflow:auto}

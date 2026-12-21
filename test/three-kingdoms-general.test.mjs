@@ -60,7 +60,7 @@ test('每次报告都带对应人物的年代、背景、经历、人物关系�
  const intros=new Set();
  for(const person of people){
    const snap=history.validateSnapshot(report({...result,person},'record'));
-   const bio=snap.sections.find(s=>s.title==='人物小传');
+   const bio=snap.sections.find(s=>s.title==='人物介绍');
    assert.ok(bio,person.name);
    assert.ok(bio.body.includes(person.name));
    assert.equal(bio.items.length,4);
