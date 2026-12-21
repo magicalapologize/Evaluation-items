@@ -60,3 +60,34 @@ test("三国人物只接受自己的启用码，与谋士隔离", async () => {
     assert.equal(res.headers.get("Cache-Control"),"no-store");
   }
 });
+
+test("三国人物验收仅向已授权浏览器开放，撤销配置立即失效", async () => {
+  const url = "https://site.test/api/three-kingdoms-review";
+  const key = "a".repeat(64);
+  const config = { ...env([]), SG_REVIEW_KEY: key };
+  const authorize = value => new Request(url, {method:"POST",body:new URLSearchParams({key:value})});
+  const state = async (cookie="", bindings=config) => {
+    const response = await worker.fetch(new Request(url,{headers:{Cookie:cookie}}),bindings);
+    assert.equal(response.headers.get("Cache-Control"),"no-store");
+    return (await response.json()).enabled;
+  };
+  assert.equal(await state(),false);
+  assert.equal((await worker.fetch(authorize(""),env([]))).status,403);
+  assert.equal((await worker.fetch(authorize("b".repeat(64)),config)).status,403);
+  const res=await worker.fetch(authorize(key),config);
+  assert.equal(res.status,303);
+  assert.equal(res.headers.get("location"),"/tests/three-kingdoms-general/");
+  const cookie=res.headers.get("set-cookie");
+  assert.match(cookie,/HttpOnly/);
+  assert.match(cookie,/Secure/);
+  assert.match(cookie,/Path=\/api\/three-kingdoms-review/);
+  assert.ok(!cookie.includes(key));
+  const signed=cookie.split(";")[0];
+  assert.equal(await state(signed),true);
+  assert.equal(await state(signed+"x"),false);
+  assert.equal(await state(signed,env([])),false);
+  assert.equal(await state(signed,{...config,SG_REVIEW_KEY:"b".repeat(64)}),false);
+  const req=request({productId:"three-kingdoms-general",code:"WRONG"});
+  req.headers.set("Cookie",signed);
+  assert.equal((await worker.fetch(req,config)).status,403);
+});

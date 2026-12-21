@@ -8,11 +8,12 @@ const element=(tag,text)=>{
   return node;
 };
 let scope='all',answers=[],index=0,current,person;
+let reviewEnabled=false;
 const member=YunduMember.getMember().catch(()=>null);
 member.then(m=>{
   if(!location.search.includes('history='))document.querySelector('[data-history-link]').href=YunduHistory.historyHref(m);
   if(!m?.active)return;
-  $('access-code').hidden=true;
+  $('access-code').hidden=!reviewEnabled;
   $('gate-label').textContent='云渡超级会员已解锁';
   $('start-btn').textContent='会员直接出征 →';
   $('hint').textContent=m.planLabel+' · '+YunduMember.formatExpiry(m);
@@ -145,8 +146,13 @@ $('cashback-btn').onclick=()=>$('reward').showModal();
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
 YunduHistoryReplay.init(productId,render,()=>show('result'));
 
-// 只在本机显式开启验收时加载公共选择面板。
-if(['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).has('review')){
+async function enableReview(){
+  if(['127.0.0.1','localhost'].includes(location.hostname)){
+    if(!new URLSearchParams(location.search).has('review'))return;
+  }else{
+    const response=await fetch('/api/three-kingdoms-review',{cache:'no-store',signal:AbortSignal.timeout(4000)});
+    if(!response.ok||(await response.json()).enabled!==true)return;
+  }
   const config=document.createElement('meta');
   config.name='yundu-backdoor-enabled';config.content='true';document.head.append(config);
   await import('../../assets/js/test-backdoor.js');
@@ -159,4 +165,11 @@ if(['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(lo
       scope='all';answers=found;finish();
     }
   });
+  reviewEnabled=true;
+  $('access-code').hidden=false;
+  $('access-code').placeholder='可输入验收码选择人物';
+  $('access-code').addEventListener('input',()=>{$('error').textContent=''});
+  $('gate-label').textContent=(await member)?.active?'会员已解锁 · 可输入验收码':'输入测试码 · 已授权验收';
 }
+$('start-btn').disabled=true;
+enableReview().catch(()=>{}).finally(()=>{$('start-btn').disabled=false});

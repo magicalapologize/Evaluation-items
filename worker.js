@@ -156,6 +156,41 @@ async function readJson(request) {
   }
 }
 
+// 商品码与验收权限分离。仅为三国人物的验收浏览器签发限时许可。
+const REVIEW_PATH = "/api/three-kingdoms-review";
+const REVIEW_COOKIE = "__Secure-sg_review";
+
+async function reviewAccess(request, env) {
+  const key = env.SG_REVIEW_KEY;
+  const configured = typeof key === "string" && key.length >= 32;
+  const lifetime = 7 * 86400;
+  const now = Math.floor(Date.now() / 1000);
+  const sign = async expires => {
+    const encoder = new TextEncoder();
+    const signingKey = await crypto.subtle.importKey("raw", encoder.encode(key),
+      { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = await crypto.subtle.sign("HMAC", signingKey, encoder.encode("sg-review:" + expires));
+    return expires + "." + btoa(String.fromCharCode(...new Uint8Array(mac)));
+  };
+  if (request.method === "GET") {
+    const value = (request.headers.get("Cookie") || "").split(";")
+      .map(item => item.trim()).find(item => item.startsWith(REVIEW_COOKIE + "="))
+      ?.slice(REVIEW_COOKIE.length + 1);
+    const expires = Number(value?.split(".")[0]);
+    const enabled = configured && expires > now && expires <= now + lifetime && value === await sign(expires);
+    return json({ enabled });
+  }
+  if (request.method !== "POST") return json({success:false}, 405);
+  const form = await request.formData().catch(() => null);
+  if (!configured || form?.get("key") !== key) return json({success:false}, 403);
+  return new Response(null, { status: 303, headers: {
+    "Location": "/tests/three-kingdoms-general/",
+    "Cache-Control": "no-store",
+    "Set-Cookie": REVIEW_COOKIE + "=" + await sign(now + lifetime)
+      + "; Path=" + REVIEW_PATH + "; HttpOnly; Secure; SameSite=Lax; Max-Age=" + lifetime
+  }});
+}
+
 async function verifyCode(request, env) {
   if (request.method !== "POST") {
     return json({ success: false, message: "仅支持 POST 请求" }, 405);
@@ -729,6 +764,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    if (url.pathname === REVIEW_PATH) return reviewAccess(request, env);
     if (url.pathname === "/api/verify-code") return verifyCode(request, env);
     if (url.pathname === "/api/member/register") return memberRegister(request, env);
     if (url.pathname === "/api/member/login") return memberLogin(request, env);
