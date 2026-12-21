@@ -50,8 +50,8 @@ for(const button of $('ranges').children)button.onclick=()=>{
   answers=[];index=0;show('quiz');ask();
 };
 function ask(){
-  const q=questions[index],chapter=Math.floor(index/6);
-  $('chapter').textContent='第'+'一二三四'[chapter]+'章 · '+['初入乱世','沙场争锋','将帅之道','生死抉择'][chapter];
+  const q=questions[index];
+  $('chapter').textContent=q.chapter+' · '+q.scene;
   $('counter').textContent=String(index+1).padStart(2,'0')+' / 24';
   document.querySelector('progress').value=index+1;
   $('question').textContent=q.title;
@@ -92,6 +92,13 @@ function render(snap){
   $('tags').replaceChildren(...snap.tags.map(tag=>element('span',tag)));
   $('quote').textContent=snap.result.quote;
   $('reason').textContent=snap.overview[0].body;
+  const evidence=$('evidence');
+  evidence.replaceChildren(...snap.overview.slice(1).map(item=>{
+    const card=element('div','');
+    card.append(element('b',item.label),element('p','“'+item.body.replace(/^「|」$/g,'')+'”'),element('small',item.title));
+    return card;
+  }));
+  evidence.hidden=!snap.overview.slice(1).length;
   $('meta').textContent=snap.overview[0].title+'　·　'+new Date(snap.createdAt).toLocaleDateString('zh-CN');
   drawRadar($('radar'),snap.dimensions,camp);
   $('scores').replaceChildren(...snap.dimensions.map(d=>{

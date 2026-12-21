@@ -72,3 +72,55 @@ test('每次报告都带对应人物的年代、背景、经历、人物关系�
  }
  assert.equal(intros.size,100);
 });
+
+test('六类场景覆盖24题，选项主辅不同且位置不会长期绑定某一倾向',async()=>{
+ const {questions}=await api();
+ const chapters=new Map();
+ const positions=Array.from({length:6},()=>[0,0,0,0]);
+ const poles=Array(8).fill(0);
+ for(const q of questions){
+   chapters.set(q.chapter,(chapters.get(q.chapter)||0)+1);
+   assert.equal(new Set(q.options.map(o=>o.main)).size,4,q.title);
+   q.options.forEach((o,i)=>{
+     assert.equal(o.signal[o.main],3,o.text);
+     assert.equal(o.signal.slice(0,6).filter(x=>x===1).length,1);
+     assert.equal(o.signal.slice(6).filter(Boolean).length,1);
+     assert.ok(o.note && o.note.length>=6,o.text);
+     positions[o.main][i]++;
+     poles[o.pole]++;
+   });
+ }
+ assert.deepEqual([...chapters.values()],[4,5,4,4,4,3]);
+ for(const counts of positions){
+   assert.ok(counts.every(n=>n>=3&&n<=5),counts.join());
+   assert.equal(counts.reduce((a,b)=>a+b),16);
+ }
+ assert.ok(poles.every(n=>n>=9&&n<=15),poles.join());
+});
+
+test('结果解释分别引用前、中、后段的真实选择，两个相似人物属于本次范围，快照保留分析',async()=>{
+ const {match,questions,report}=await api();
+ const seen=new Set();
+ for(const scope of ['all','m','f']){
+   for(let k=0;k<128;k++){
+     const a=questions.map((q,i)=>(k*(i+3)+Math.floor(k/(i+1))+i)%4);
+     const result=match(a,scope);
+     assert.equal(result.evidence?.length,3);
+     assert.equal(new Set([result.person,...result.similar].map(p=>p.name)).size,3);
+     const snap=history.validateSnapshot(report(result,'test'));
+     result.evidence.forEach(({index,text,note},i)=>{
+       assert.equal(Math.floor(index/8),i);
+       assert.equal(text,questions[index].options[a[index]].text);
+       assert.equal(note,questions[index].options[a[index]].note);
+       assert.ok(snap.overview[i+1].body.includes(text));
+       seen.add(index);
+     });
+     assert.equal(result.similar.length,2);
+     for(const p of result.similar){
+       if(scope!=='all')assert.equal(p.sex,scope);
+       assert.ok(snap.sections.some(s=>s.title.includes(p.name)&&s.body.includes(p.strength)));
+     }
+   }
+ }
+ assert.equal(seen.size,24);
+});

@@ -73,6 +73,11 @@ progress::-webkit-progress-value{background:var(--red)}
 #tags{gap:10px;margin-top:20px}
 #tags span{color:#ffdfa2;border:1px solid #d2ad6c7a;padding:3px 10px;font-size:13px}
 #result .paper{padding:26px 32px}
+#evidence{display:grid;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid #dccbae}
+#evidence div{padding:10px 12px;background:#fff7e9;border-left:3px solid var(--camp)}
+#evidence b{display:block;color:var(--camp);font-size:13px}
+#evidence p{margin:2px 0 3px;color:#3f3329}
+#evidence small{margin:0;color:#826b54}
 #result h2{font-size:23px;margin:0 0 8px;color:var(--camp)}
 #result .kicker{margin-bottom:12px;letter-spacing:.04em}
 #result ol{margin:0;padding-left:1.4em}
