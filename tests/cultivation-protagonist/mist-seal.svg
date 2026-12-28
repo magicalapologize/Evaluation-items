@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+<defs>
+  <radialGradient id="clear" gradientUnits="userSpaceOnUse" cx="365" cy="107" r="168">
+    <stop offset=".54" stop-color="black"/><stop offset="1" stop-color="white"/>
+  </radialGradient>
+  <mask id="portrait"><rect width="600" height="600" fill="url(#clear)"/></mask>
+</defs>
+<g stroke="#d6b86a" mask="url(#portrait)">
+<circle cx="300" cy="300" r="201" stroke-width="2"/><circle cx="300" cy="300" r="211"/>
+<circle cx="300" cy="300" r="180" stroke-dasharray="1 8" stroke-width="7"/>
+<path d="M10 360Q245 129 525 136Q300 93 10 360 M95 450Q250 190 628 230" stroke="#9ee3c8" stroke-width="2"/>
+<defs><path id="sword" d="M0 41L7 103 3 127H16L0 135 -16 127H-3L-7 103ZM0 135V155" stroke-width="2" fill="#174940"/></defs>
+<use href="#sword" transform="rotate(0 300 300) translate(300 0)"/><use href="#sword" transform="rotate(30 300 300) translate(300 0)"/><use href="#sword" transform="rotate(60 300 300) translate(300 0)"/><use href="#sword" transform="rotate(90 300 300) translate(300 0)"/><use href="#sword" transform="rotate(120 300 300) translate(300 0)"/><use href="#sword" transform="rotate(150 300 300) translate(300 0)"/><use href="#sword" transform="rotate(180 300 300) translate(300 0)"/><use href="#sword" transform="rotate(210 300 300) translate(300 0)"/><use href="#sword" transform="rotate(240 300 300) translate(300 0)"/><use href="#sword" transform="rotate(270 300 300) translate(300 0)"/><use href="#sword" transform="rotate(300 300 300) translate(300 0)"/><use href="#sword" transform="rotate(330 300 300) translate(300 0)"/>
+</g>
+</svg>

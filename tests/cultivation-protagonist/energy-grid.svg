@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+<defs>
+  <radialGradient id="clear" gradientUnits="userSpaceOnUse" cx="365" cy="107" r="168">
+    <stop offset=".54" stop-color="black"/><stop offset="1" stop-color="white"/>
+  </radialGradient>
+  <mask id="portrait"><rect width="600" height="600" fill="url(#clear)"/></mask>
+</defs>
+<g stroke="#48d7ff" mask="url(#portrait)">
+<circle cx="300" cy="300" r="224" stroke-width="2"/><circle cx="300" cy="300" r="211" stroke-dasharray="2 14" stroke-width="9"/>
+<circle cx="300" cy="300" r="180" stroke-width="3" stroke-dasharray="142 46"/>
+<circle cx="300" cy="300" r="241" stroke="#ed735a" stroke-width="8" stroke-dasharray="50 40 115 174"/>
+<path d="M82 150h70l82-82h132l82 82h70v208l-112 112H194L82 358ZM49 304h78m350 0h74" stroke-width="2"/>
+<ellipse cx="300" cy="300" rx="323" ry="74" transform="rotate(-33 300 300)" stroke-width="2"/>
+<ellipse cx="300" cy="300" rx="346" ry="79" transform="rotate(-33 300 300)" />
+</g>
+</svg>

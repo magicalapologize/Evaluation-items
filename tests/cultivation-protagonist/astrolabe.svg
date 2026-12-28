@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600" fill="none" stroke="#efce93">
+  <defs>
+    <path id="star" fill="#fff4cf" d="M0 -15 Q1 -2 9 0 Q1 2 0 15 Q-1 2 -9 0 Q-1 -2 0 -15Z"/>
+    <g id="mark">
+      <path d="M-5 -246 0 -266 5 -246 0 -231Z M-16 -258 0 -279 16 -258 M-8 -218 L0 -205 8 -218"/>
+      <circle cy="-250" r="2.6" fill="#efce93"/>
+      <use href="#star" y="-284"/>
+      <path d="M-16 -232 Q0 -212 16 -232 M0 -205V-183" opacity=".65"/>
+    </g>
+    <g id="pair"><use href="#mark"/><use href="#mark" transform="rotate(45)"/></g>
+    <g id="quad"><use href="#pair"/><use href="#pair" transform="rotate(90)"/></g>
+    <g id="axis"><use href="#quad"/><use href="#quad" transform="rotate(180)"/></g>
+  </defs>
+  <circle r="284" opacity=".33"/><circle r="273" stroke-dasharray="1 12" opacity=".68"/>
+  <circle r="254" opacity=".64"/><circle r="243" stroke-width="13" stroke-dasharray="1 6.95" opacity=".72"/>
+  <circle r="233"/><circle r="222" opacity=".65"/><circle r="190" opacity=".48"/>
+  <path d="M0 -222 222 0 0 222 -222 0Z M-157 -157H157V157H-157Z" opacity=".45"/>
+  <use href="#axis"/>
+  <use href="#axis" transform="rotate(22.5) scale(.77)" opacity=".6"/>
+  <circle r="150" stroke-dasharray="120 37" stroke-width="2" opacity=".6"/>
+  <circle r="143" opacity=".3"/>
+</svg>

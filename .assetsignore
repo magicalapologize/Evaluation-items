@@ -5,6 +5,8 @@
 .assetsignore
 .wrangler
 .wrangler/**
+.impeccable
+.impeccable/**
 worker.js
 wrangler.jsonc
 migrations

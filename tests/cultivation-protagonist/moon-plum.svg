@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+<circle cx="300" cy="285" r="212" fill="#ffeacc" stroke="#dec196" stroke-width="2"/>
+<circle cx="300" cy="285" r="225" stroke="#b88a65" stroke-dasharray="540 80"/>
+<path d="M-20 406 Q90 319 123 202 T267 30 M47 352 Q56 212 183 150 M111 267 Q195 197 226 104 M91 212 Q77 164 73 116 M125 190 Q114 112 162 60" stroke="#875067" stroke-width="4"/>
+<defs><g id="flower" fill="#efa1ae" stroke="#fce8e5"><ellipse ry="15" rx="10" cy="-12" id="leaf"/><use href="#leaf" transform="rotate(72)"/><use href="#leaf" transform="rotate(144)"/><use href="#leaf" transform="rotate(216)"/><use href="#leaf" transform="rotate(288)"/><circle r="4" fill="#b47a3b"/></g></defs>
+<use href="#flower" transform="translate(122 198) scale(0.75)"/><use href="#flower" transform="translate(154 147) scale(0.48)"/><use href="#flower" transform="translate(80 243) scale(0.95)"/><use href="#flower" transform="translate(67 129) scale(0.43)"/><use href="#flower" transform="translate(153 68) scale(0.75)"/><use href="#flower" transform="translate(212 71) scale(0.48)"/><use href="#flower" transform="translate(203 165) scale(0.95)"/><use href="#flower" transform="translate(54 319) scale(0.43)"/><use href="#flower" transform="translate(176 222) scale(0.75)"/><use href="#flower" transform="translate(400 85) scale(0.48)"/><use href="#flower" transform="translate(506 380) scale(0.95)"/><use href="#flower" transform="translate(514 416) scale(0.43)"/>
+</svg>

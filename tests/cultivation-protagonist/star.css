@@ -1,0 +1,209 @@
+/* The third reading mode follows the current character. */
+html[data-theme="star"] {
+  color-scheme: dark;
+  --night: var(--role-bg,#0b0820);
+  --paper: var(--role-surface,#181238);
+  --cream: var(--role-surfaceSoft,#241d4b);
+  --ink: var(--role-ink,#f8f4ff);
+  --deep: var(--ink);
+  --muted: var(--role-muted,#c9c1dc);
+  --jade: var(--role-primary,#ad8cff);
+  --jade-deep: var(--role-accent,#39d7f5);
+  --lime: var(--role-gold,#e6bd68);
+  --mist: var(--role-track,#3a3266);
+  --line: var(--role-line,rgba(230,189,104,.3));
+  --shadow: none;
+  scrollbar-color: var(--mist) var(--night);
+  accent-color: var(--jade);
+}
+html[data-theme="star"].light-palette { color-scheme:light }
+[data-theme="star"] ::selection { color:var(--night); background:var(--jade) }
+[data-theme="star"] body { background:var(--night); color:var(--ink) }
+[data-theme="star"] body::before, [data-theme="star"] .card::after { display:none }
+.sky,.portal,.sigil,#role-title { display:none }
+[data-theme="star"] .sky {
+  display:block; position:fixed; inset:0; overflow:hidden; pointer-events:none;
+  background:radial-gradient(ellipse at 76% 29%,var(--mist),transparent 48%),
+    radial-gradient(ellipse at 12% 85%,var(--paper),transparent 65%);
+}
+[data-theme="star"] .stardust, [data-theme="star"] .stardust::before {
+  position:absolute; inset:0; content:""; opacity:.62;
+  background-image:radial-gradient(circle at 19px 38px,var(--ink) .65px,transparent 1.2px),
+    radial-gradient(circle at 91px 80px,var(--lime) .8px,transparent 1.6px),
+    radial-gradient(circle at 35px 83px,var(--jade) .6px,transparent 1px);
+  background-size:139px 124px,231px 317px,81px 75px;
+}
+[data-theme="star"] .stardust::before { transform:rotate(19deg) scale(1.2); opacity:.52 }
+.aura { position:absolute; width:54vw; height:55vh; top:15%; right:10%;
+  background:radial-gradient(ellipse,var(--jade),transparent 70%); opacity:.15 }
+[data-theme="star"] .card { border:1px solid var(--line); border-radius:16px; background:var(--paper); backdrop-filter:none; box-shadow:none }
+[data-theme="star"] :is(.site-return,.theme-toggle) { color:var(--muted); background:var(--night); backdrop-filter:none; box-shadow:none }
+.theme-toggle { transition-property:transform,border-color }
+.theme-toggle::after { content:""; width:6px; height:6px; border-right:1px solid; border-bottom:1px solid; transform:rotate(45deg); margin:-3px 1px 0 3px }
+[data-theme="star"] .theme-toggle svg { color:var(--lime) }
+[data-theme="star"] .shell { width:min(1110px,90vw); min-height:100svh;display:grid;align-items:center; padding:68px 0 32px }
+[data-theme="star"] .hero { padding:40px 0 8px; display:block; overflow:visible; min-height:0; background:none; border:none; isolation:isolate }
+[data-theme="star"] .portal { display:block; position:absolute; right:-2%; top:-6%; width:55%; aspect-ratio:1; z-index:-1;pointer-events:none }
+.orbit,.sigil { background:url('./astrolabe.svg') center/contain no-repeat; position:absolute; inset:0 }
+.portal::before { content:"";position:absolute; inset:9%; border-radius:50%; background:radial-gradient(circle at 53% 43%,#dcd3ff,#8979da 35%,#6851b790 55%,transparent 69%) }
+.portal img { position:absolute; width:72%; left:14%; top:6%; mask-image:linear-gradient(black 45%,transparent 72%) }
+[data-theme="star"] h1 { font-size:clamp(48px,6.1vw,84px); font-weight:600;line-height:1.22;letter-spacing:.035em }
+[data-theme="star"] h1 span { color:#e3c78f; font-size:.56em; line-height:1.75; letter-spacing:.13em }
+[data-theme="star"] .lead { width:50%; max-width:520px; font-size:17px; margin-top:22px; text-wrap:pretty }
+[data-theme="star"] .chips { gap:0; margin:25px 0 52px }
+[data-theme="star"] .chips .chip { background:none;color:var(--lime); font-weight:500; padding:0 14px; font-size:14px; border:0; border-radius:0 }
+[data-theme="star"] .chips .chip:first-child { padding-left:0 }
+[data-theme="star"] .chips .chip + .chip { border-left:1px solid var(--line) }
+[data-theme="star"] .gate { background:var(--paper); padding:24px 28px 20px; border-radius:12px; border-color:#504371 }
+[data-theme="star"] .gate-title span { color:var(--lime) }
+[data-theme="star"] .access-input { background:var(--night); border-color:#786d9b; caret-color:var(--lime);border-radius:9px }
+[data-theme="star"] .access-input::placeholder { color:#a69ac2 }
+[data-theme="star"] .access-input:focus { border-color:var(--jade);box-shadow:0 0 0 3px var(--mist) }
+[data-theme="star"] :is(.primary-btn,.save-btn), [data-theme="star"] .advice-item::before { background:var(--jade);color:var(--night); border:0;box-shadow:none }
+[data-theme="star"] .primary-btn { border-radius:9px;font-size:18px;letter-spacing:.06em }
+[data-theme="star"] :is(.save-btn,.primary-btn):hover { background:var(--lime) }
+[data-theme="star"] .error { color:#ffa69f }
+.error:empty { display:none }
+[data-theme="star"] :is(.member-unlock span,.member-unlock i) { color:var(--jade-deep) }
+[data-theme="star"] .demo { margin-top:12px }
+[data-theme="star"] :is(.mode-btn,.ghost-btn,.answer-btn,.report-action-btn:where(:not(.save-btn)),.chip,.modal-close) { color:var(--ink); background:var(--cream); border-color:var(--line);box-shadow:none }
+[data-theme="star"] :is(.mode-btn,.report-action-btn,.answer-btn) {border-radius:12px}
+[data-theme="star"] .mode-icon {color:var(--lime)}
+[data-theme="star"] .mode-btn:hover, [data-theme="star"] .answer-btn.selected {border-color:var(--jade);background:var(--mist)}
+[data-theme="star"] .answer-btn.selected .letter {background:var(--jade); color:var(--night)}
+[data-theme="star"] .history-link-row, [data-theme="star"] .footer-note { position:relative }
+[data-theme="star"] .report-action-btn:hover {border-color:var(--jade)}
+@media (hover:hover) {
+  [data-theme="star"] .answer-btn:hover {border-color:var(--jade); background:var(--mist); transform:none}
+}
+
+/* Each step covers six questions; the line records individual answers. */
+.quiz-wrap { width:min(780px,calc(100% - 28px)); padding-bottom:12px }
+.quiz-head { padding:18px 26px; margin-bottom:14px }
+.realm-line { display:flex; align-items:center; gap:12px }
+#realm { color:var(--jade-deep); font:700 20px "Songti SC",serif; letter-spacing:.1em }
+#progress-text { align-self:center; font-variant-numeric:tabular-nums }
+#journey { list-style:none; padding:0; margin:14px 0 0; display:flex; justify-content:space-between; position:relative; z-index:1 }
+#journey li { width:12px; height:12px; transform:rotate(45deg); background:var(--cream); border:1px solid var(--muted) }
+#journey .lit { background:var(--jade); border-color:var(--jade) }
+#journey [aria-current] { background:var(--jade-deep); outline:1px solid var(--jade-deep); outline-offset:3px; border-color:var(--paper) }
+[data-theme="star"] #journey [aria-current] { background:var(--lime); outline-color:var(--lime) }
+.progress-track { margin:-7px 6px 6px; height:2px }
+.progress-bar { width:100%; transform-origin:left; transition:transform .24s ease-out }
+.question-card { padding:clamp(22px,3.5vh,38px) clamp(24px,4vw,42px) }
+.question { font:600 clamp(24px,2.3vw,32px)/1.45 "Songti SC",serif; margin:16px 0 22px; text-wrap:pretty }
+.answer-btn { min-height:clamp(56px,7.6vh,72px); padding-block:10px }
+.quiz-actions { margin-top:18px; font-size:14px }
+#realm-flare { opacity:0; color:var(--jade-deep); font-weight:600; white-space:nowrap }
+@keyframes star-breathe { to { opacity:.23; transform:translateY(-9px) } }
+@keyframes star-pulse { to { transform:rotate(45deg) scale(.77) } }
+@media (prefers-reduced-motion:no-preference) {
+  :not(.still):not(.sky-paused):root:has(#quiz-screen.active) .aura { animation:star-breathe 8s ease-in-out infinite alternate }
+  :not(.still):not(.sky-paused):root #journey [aria-current] { animation:star-pulse 2s ease-in-out infinite alternate }
+}
+.still #quiz-screen * { transition:none }
+@media (prefers-reduced-motion:reduce) {
+  * { transition:none !important }
+  #motion-btn { display:none }
+}
+@media (max-width:680px) {
+  .choice-card h2 { font-size:clamp(24px,7vw,32px) }
+  .choice-copy { margin-bottom:20px; font-size:15px }
+  .mode-grid { gap:10px }
+  .mode-btn { min-height:82px; padding:14px; display:grid; grid-template-columns:40px 1fr; align-items:center }
+  .mode-icon { grid-row:span 2; font-size:24px }
+  .mode-btn small { margin:3px 0 0 }
+  .quiz-head { padding:14px 18px; margin-bottom:12px }
+  .progress-meta { font-size:13px }
+  .question-card { padding:18px 15px 14px }
+  .scene { font-size:12px; letter-spacing:.12em }
+  .question { font-size:clamp(20px,5.6vw,24px); margin:13px 0 18px }
+  .answer-list { gap:10px }
+  .answer-btn { grid-template-columns:28px 1fr; gap:10px; min-height:60px; padding:9px 12px }
+  .letter { width:28px; height:28px; font-size:14px }
+  .answer-text { line-height:1.45 }
+  .quiz-actions { font-size:13px; margin-top:14px }
+  .ghost-btn { padding:0 12px }
+}
+@media (max-width:360px), (max-width:680px) and (max-height:740px) {
+  .quiz-wrap { width:calc(100% - 20px) }
+  .question-card { padding:14px 12px 12px }
+  .question { margin:10px 0 14px; font-size:20px }
+  .answer-list { gap:8px }
+  .answer-btn { min-height:54px; gap:8px; padding:7px 9px }
+  .quiz-actions { margin-top:10px }
+}
+
+/* On a phone, give the portrait its own space between navigation and title. */
+[data-theme="star"] .portal { overflow:hidden }
+[data-theme="star"] .portal img { mask-image:linear-gradient(black 42%,transparent 65%) }
+@media (max-width:920px) {
+  [data-theme="star"] .chips .chip { font-size:13px; padding-inline:8px }
+  [data-theme="star"] .chips .chip:first-child { padding-left:0 }
+}
+@media (max-width:760px) {
+  [data-theme="star"] .shell { width:min(520px,92vw); padding:58px 0 16px }
+  [data-theme="star"] .hero { padding:0; text-align:center }
+  [data-theme="star"] .portal { position:relative; width:min(61vw,28svh,238px); margin:0 auto -12px; inset:auto }
+  [data-theme="star"] h1 { font-size:clamp(36px,10.6vw,52px); line-height:1.18 }
+  [data-theme="star"] h1 span { font-size:.48em; letter-spacing:.24em }
+  [data-theme="star"] .lead { width:96%; font-size:15px; line-height:1.65; margin:14px auto; text-align:left }
+  [data-theme="star"] .chips { justify-content:center; margin:0 auto 20px }
+  [data-theme="star"] .chips .chip { padding-inline:7px; font-size:12px }
+  [data-theme="star"] .chips .chip:last-child { display:none }
+  [data-theme="star"] .gate { padding:18px; text-align:left }
+  [data-theme="star"] .gate-title { margin-bottom:12px }
+  [data-theme="star"] .gate-title strong { font-size:16px }
+  [data-theme="star"] .gate-title span { display:none }
+  [data-theme="star"] .gate-row { grid-template-columns:1fr; gap:10px }
+  [data-theme="star"] .access-input { height:50px; font-size:16px; min-width:0 }
+  [data-theme="star"] .primary-btn { min-height:52px; font-size:17px }
+  [data-theme="star"] .demo { font-size:12px; margin-top:10px }
+  [data-theme="star"] .home-byline { font-size:12px; margin-top:16px }
+}
+@media (max-width:760px) and (max-height:750px) {
+  [data-theme="star"] .portal { width:21svh }
+  [data-theme="star"] .lead { margin-block:10px }
+  [data-theme="star"] .chips { margin-bottom:14px }
+  [data-theme="star"] .gate { padding:14px }
+}
+
+/* The figure, ornament and copy share a single spread, including on small screens. */
+[data-theme="star"] .result-hero { text-align:left; padding:48px; background:linear-gradient(110deg,var(--paper) 45%,var(--cream)) }
+[data-theme="star"] .result-hero > .sigil { display:block; position:absolute; inset:0 0 0 auto; width:49%; background-image:var(--motif); opacity:.42; z-index:-1 }
+[data-theme="star"].light-palette .result-hero { background:linear-gradient(112deg,var(--paper) 36%,var(--mist)) }
+[data-theme="star"] .result-character-art { background:none; width:48% }
+[data-theme="star"] .result-character-art img { margin:10px auto 0; filter:var(--role-artFilter); mask-image:linear-gradient(black 78%,transparent); object-position:center bottom }
+[data-theme="star"] .result-name { color:var(--ink); margin:0; letter-spacing:.045em; font-weight:600 }
+[data-theme="star"][data-role="cai-lin"] .result-name { font-size:min(6.2vw,64px); letter-spacing:0 }
+[data-theme="star"] #role-title { display:block; color:var(--lime); margin:12px 0 24px; font-size:14px; letter-spacing:.26em }
+[data-theme="star"] .result-alias { color:var(--jade); font-size:18px }
+[data-theme="star"] .result-quote { margin:14px 0 0; max-width:57%; font-size:18px }
+[data-theme="star"] .novel-line { margin:12px 0 0; color:var(--muted) }
+[data-theme="star"] .trait-tags { justify-content:flex-start }
+[data-theme="star"] .trait-tags .chip { font-weight:500; font-size:13px; padding:7px 16px }
+[data-theme="star"] .section-title { font:700 25px/1.35 "Songti SC",serif }
+[data-theme="star"] :is(.radar-figure,.content-box,.advice-item,.match-note,.cashback-panel) { background:var(--cream); border-radius:12px }
+[data-theme="star"] :is(.dimension-track,.poster-preview) { background:var(--mist) }
+[data-theme="star"] :is(.radar-grid,.radar-axis) { fill:none; stroke:var(--muted); stroke-opacity:.4 }
+[data-theme="star"] .radar-area { fill:var(--jade); fill-opacity:.28 }
+[data-theme="star"] .radar-dot { fill:var(--jade-deep); stroke:var(--paper) }
+[data-theme="star"] .history-link { opacity:1; color:var(--jade-deep) }
+@media (max-width:680px) {
+  [data-theme="star"] .result-hero { padding:24px 18px 20px }
+  [data-theme="star"] .result-hero > .sigil { width:min(58%,228px); top:0; left:72.5%; transform:translateX(-50%); bottom:auto; aspect-ratio:1 }
+  [data-theme="star"] .result-character-art { width:55%; height:min(62vw,260px) }
+  [data-theme="star"] .result-character-art img { object-position:center top; mask-image:linear-gradient(black 55%,transparent 98%) }
+  [data-theme="star"] .result-name { font-size:clamp(34px,11vw,52px); min-height:clamp(39px,12.55vw,60px); display:flex; align-items:center }
+  [data-theme="star"][data-role="cai-lin"] .result-name { font-size:min(6.2vw,38px) }
+  [data-theme="star"][data-role="a-yin-feng-yin"] .result-name { font-size:min(7.25vw,40px) }
+  [data-theme="star"]:is([data-role="dong-bo-xue-ying"],[data-role="hen-ren-da-di"]) .result-name { font-size:min(8.8vw,44px) }
+  [data-theme="star"] #role-title { font-size:13px; margin:8px 0 20px }
+  [data-theme="star"] .result-alias { max-width:52%; min-height:3.1em; font-size:16px; line-height:1.55; text-wrap:balance }
+  [data-theme="star"] .result-quote { max-width:100%; margin-top:clamp(35px,12vw,74px); font-size:16px }
+  [data-theme="star"] .novel-line { font-size:13px }
+  [data-theme="star"] .trait-tags { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:18px }
+  [data-theme="star"] .trait-tags .chip { text-align:center; font-size:12px; padding:7px 0 }
+  [data-theme="star"] .report-card { margin-top:14px; padding:20px 18px }
+  [data-theme="star"] .section-title { font-size:22px }
+}
