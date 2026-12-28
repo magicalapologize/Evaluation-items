@@ -50,7 +50,7 @@
     const title = document.createElement("h2");
     title.textContent = "开发测试：选择结果";
     const note = document.createElement("p");
-    note.textContent = "已使用通用开发测试码。此入口只用于验收页面与报告，不改变正式测试码。";
+    note.textContent = "已使用验收码。此入口只用于验收页面与报告，不改变正式测试码。";
     const list = document.createElement("ul");
     list.className = "yundu-backdoor-list";
     const choices = adapter.getChoices();

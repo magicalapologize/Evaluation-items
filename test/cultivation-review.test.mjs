@@ -12,11 +12,11 @@ function request(code) {
 }
 
 function env() {
-  return { CULTIVATION_REVIEW_CODE: "YUNDU-CULTIVATION-2026", ASSETS: { fetch: () => new Response("asset") } };
+  return { CULTIVATION_REVIEW_CODE: "TEST-REVIEW-1234", ASSETS: { fetch: () => new Response("asset") } };
 }
 
 test("修仙验收码只在 Worker 校验通过后开启选角", async () => {
-  const response = await source.default.fetch(request(" YUNDU-CULTIVATION-2026 "), env());
+  const response = await source.default.fetch(request(" TEST-REVIEW-1234 "), env());
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { success: true, review: true });
   assert.equal(response.headers.get("Cache-Control"), "no-store");
