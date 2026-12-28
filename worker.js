@@ -159,6 +159,7 @@ async function readJson(request) {
 // 商品码与验收权限分离。仅为三国人物的验收浏览器签发限时许可。
 const REVIEW_PATH = "/api/three-kingdoms-review";
 const REVIEW_COOKIE = "__Secure-sg_review";
+const CULTIVATION_REVIEW_PATH = "/api/cultivation-review";
 
 async function reviewAccess(request, env) {
   const key = env.SG_REVIEW_KEY;
@@ -189,6 +190,18 @@ async function reviewAccess(request, env) {
     "Set-Cookie": REVIEW_COOKIE + "=" + await sign(now + lifetime)
       + "; Path=" + REVIEW_PATH + "; HttpOnly; Secure; SameSite=Lax; Max-Age=" + lifetime
   }});
+}
+
+async function cultivationReviewAccess(request, env) {
+  if (request.method !== "POST") return json({ success: false, message: "请求方法不支持" }, 405);
+  const configured = typeof env.CULTIVATION_REVIEW_CODE === "string" && env.CULTIVATION_REVIEW_CODE.length >= 12;
+  if (!configured) return json({ success: false, message: "验收入口未配置" }, 503);
+  const body = await readJson(request);
+  const code = normalizeCode(body?.code);
+  if (code !== normalizeCode(env.CULTIVATION_REVIEW_CODE)) {
+    return json({ success: false, message: "验收码无效" }, 403);
+  }
+  return json({ success: true, review: true });
 }
 
 async function verifyCode(request, env) {
@@ -765,6 +778,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === REVIEW_PATH) return reviewAccess(request, env);
+    if (url.pathname === CULTIVATION_REVIEW_PATH) return cultivationReviewAccess(request, env);
     if (url.pathname === "/api/verify-code") return verifyCode(request, env);
     if (url.pathname === "/api/member/register") return memberRegister(request, env);
     if (url.pathname === "/api/member/login") return memberLogin(request, env);

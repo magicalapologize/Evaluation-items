@@ -84,6 +84,11 @@
     adapters.set(productId, adapter);
   }
 
+  function openFor(productId) {
+    const adapter = adapters.get(productId);
+    if (adapter) open(adapter);
+  }
+
   function findAnswerSet({ questionCount, optionCount = 4, getResultKey, target, attempts = 6000 }) {
     if (!Number.isInteger(questionCount) || questionCount < 1 || typeof getResultKey !== "function") return null;
     let seed = 2166136261;
@@ -113,5 +118,5 @@
     open(adapter);
   }, true);
 
-  root.YunduBackdoor = { BACKDOOR_CODE, normalizeCode, isBackdoorCode, register, findAnswerSet, close };
+  root.YunduBackdoor = { BACKDOOR_CODE, normalizeCode, isBackdoorCode, register, open: openFor, findAnswerSet, close };
 }(window, document));
