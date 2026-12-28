@@ -14,6 +14,129 @@ async function start(t) {
   return p;
 }
 
+test("回望只写本次答卷，末题分四路，旧报告不继承新内容", async t => {
+  const p = await start(t);
+  const snapshots = await p.evaluate(() => {
+    state.gender = "male";
+    state.answers = [..."BCDCCCCDDCBACCCCDDADACDADACBDBBBDDCDABAAAD"].map(c=>"ABCD".indexOf(c));
+    const make = () => {
+      const {key, dimensions, companions} = match(state.gender, state.answers);
+      state.lastResult = {companions};
+      return buildHistorySnapshot(TYPES.male[key],key,dimensions,ARCHETYPE_NOTES.male[key]);
+    };
+    const original = make();
+    state.answers[3] = 0;
+    const revised = make();
+    state.answers[3] = 2;
+    const endings = [0,1,2,3].map(i=>{
+      state.answers[41] = i;
+      return make().sections.find(s=>s.title==="飞升之前")?.body;
+    });
+    displayReport(original);
+    const read = () => document.querySelector("#result-screen").innerText;
+    showScreen("result-screen");
+    const current = read();
+    const old = {...original, sections:[{title:"适合你的修炼场",body:"旧版修炼场",items:[]}]};
+    displayReport(old);
+    const legacy = read();
+    displayReport(revised);
+    return {current, legacy, revised:read(), endings};
+  });
+  assert.match(snapshots.current,/你最像韩立的那一刻[\s\S]*灵石[\s\S]*玉符/);
+  assert.match(snapshots.revised,/你最像韩立的那一刻/);
+  assert.doesNotMatch(snapshots.revised,/买药/);
+  assert.match(snapshots.legacy,/旧版修炼场/);
+  assert.doesNotMatch(snapshots.legacy,/飞升之前|你最像|最容易被误解的你|命盘解读/);
+  for (const [i,pattern] of [/门后|门外|去看看/,/道别|告别/,/阵/,/人间/].entries())
+    assert.match(snapshots.endings[i],pattern);
+});
+
+test("命盘同样突出时区分独行和结伴，改选岔路后按实际单题回望", async t => {
+  const p = await start(t);
+  const views = await p.evaluate(()=>{
+    const report = (gender,sequence) => {
+      state.gender=gender;
+      state.answers=[...sequence].map(c=>"ABCD".indexOf(c));
+      renderResult();
+      return [$("result-name").textContent,$("reading").textContent,$("moment").textContent];
+    };
+    return [
+      report("male","ADBBDBBBACDABACCDBBCDDCCDCDBBBDABBBBBADBDB"),
+      report("male","CCCABBCDCBBBDDDBDCCDACDADDACCBBAACACDDABBA")
+    ];
+  });
+  assert.equal(views[0][0],"白小纯");
+  assert.match(views[0][1],/结伴/);
+  assert.equal(views[1][0],"韩立");
+  assert.match(views[1][2],/原路退出/);
+});
+
+test("每位角色换答卷后，回望只引用选中的情景，不沿用验收样本", async t => {
+  const p = await start(t);
+  const failures = await p.evaluate(() => {
+    const failures = [];
+    for (const name of Object.keys(profiles)) {
+      const stories = encounters[name];
+      if (!stories?.length) { failures.push(name); continue; }
+      for (const [a,b,story] of stories) {
+        const choices = Array(42).fill(0);
+        for (const code of [a,b]) choices[parseInt(code)-1] = "ABCD".indexOf(code.slice(-1));
+        const changed = parseInt(a)-1;
+        choices[changed] = (choices[changed]+1)%4;
+        if (recallChoice(name,choices)?.[0]===story) failures.push(name+"串题");
+      }
+      for (let answer=0; answer<4; answer++) {
+        const [body,comment] = recallChoice(name, Array(42).fill(answer)) || [];
+        if (!body || !comment || comment.includes("想到了一处：")) failures.push(name+answer);
+        if (body?.includes("你选了「") && !QUESTIONS.some(q => body.includes(q[2]) && body.includes(q[3][answer][0]))) failures.push(name+"引文");
+      }
+    }
+    return failures;
+  });
+  assert.deepEqual(failures,[]);
+});
+
+test("不同答卷也有成对回望，两位同道不重复同一条评语", async t => {
+  const p = await start(t);
+  const {pair,repeated} = await p.evaluate(()=>{
+    let pair=0, repeated=0, seed=1234;
+    for (const gender of ["male","female"]) {
+      state.gender = gender;
+      for (let i=0; i<500; i++) {
+        state.answers=Array.from({length:42},()=> (seed=(Math.imul(1664525,seed)+1013904223)>>>0)>>>30);
+        const {key,dimensions,companions}=match(gender,state.answers);
+        state.lastResult={companions};
+        const snapshot=buildHistorySnapshot(TYPES[gender][key],key,dimensions,ARCHETYPE_NOTES[gender][key]);
+        const sections=YunduHistoryReplay.sectionMap(snapshot);
+        if(!sections.get("仙途回望").body.includes("你选了「")) pair++;
+        const [,a,,b]=sections.get("同道之人").items;
+        if(a.split("，").at(-1)===b.split("，").at(-1)) repeated++;
+      }
+    }
+    return {pair,repeated};
+  });
+  assert.equal(repeated,0);
+  assert.ok(pair>500, String(pair));
+});
+
+test("同道画像按姓名和书名匹配，回放旧记录不串图", async t => {
+  const p = await start(t);
+  await p.evaluate(() => {
+    state.gender = "female";
+    renderCompanions(["美杜莎·彩鳞 · 《斗破苍穹》","第一段", "林渡 · 《全宗门都是恋爱脑，唯我是真疯批》","第二段"]);
+  });
+  const portraits = p.locator("#companion-list img");
+  assert.equal(await portraits.count(),2);
+  assert.match(await portraits.first().getAttribute("src"), /\/cai-lin\.webp/);
+  assert.match(await portraits.last().getAttribute("src"), /\/lin-du\.webp/);
+  assert.deepEqual(await p.locator("#companion-list p").allTextContents(), ["第一段","第二段"]);
+  await p.evaluate(() => renderCompanions(["旧版同道","旧版说明"]));
+  assert.equal(await portraits.count(),0);
+  assert.match(await p.locator("#companions").textContent(), /旧版同道旧版说明/);
+  await p.evaluate(() => renderCompanions([]));
+  assert.ok(await p.locator("#companions").evaluate(el => el.hidden));
+});
+
 test("非本地页面不加载开发选角入口", async t => {
   const p = await browser.newPage();
   t.after(() => p.close());
@@ -47,9 +170,18 @@ test("本地验收码直达 88 种真实结果，每个命盘有独立主题、�
       return {name:$("result-name").textContent, theme:$("role-title").textContent,
         bg:getComputedStyle(document.body).backgroundColor, primary:getComputedStyle($("result-alias")).color,
         visible:$("result-screen").offsetHeight > 0, dimensions:document.querySelectorAll(".radar-dot").length,
+        portraits:$("companion-list").querySelectorAll("img").length,
         width:document.documentElement.scrollWidth};
     });
     assert.equal(result.name,choice.split(" · ")[1]);
+    assert.equal(result.portraits,2,choice);
+    const report = await p.locator("#result-screen").innerText();
+    assert.ok(report.includes("你最像"+result.name+"的那一刻"), choice);
+    assert.match(report,/命盘解读[\s\S]*最容易被误解的你[\s\S]*飞升之前/);
+    assert.doesNotMatch(report,/这一点更像|式的道心|undefined|适合你的修炼场/);
+    const [one, two] = await p.locator("#companion-list p").allTextContents();
+    assert.notEqual(one, two);
+    assert.equal(await p.locator("#advice-list > *").count(),3);
     assert.ok(result.visible && result.dimensions===8 && result.width<=390,choice);
     assert.notEqual(result.theme,"紫霄星河",choice);
     seen.add(result.theme);

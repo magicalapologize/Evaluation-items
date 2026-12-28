@@ -8,7 +8,7 @@ const html = read("index.html");
 const historyCode = html.slice(html.indexOf("function buildHistorySnapshot"), html.indexOf("function renderRadarChart"));
 const { validateSnapshot } = vm.runInNewContext(read("../../assets/js/test-history.js") + "\nmodule.exports", {module: {exports: {}}, TextEncoder});
 const api = vm.runInNewContext(
-  ["original.js", "men.js", "women.js", "questions.js", "match.js"].map(read).join("\n")
+  ["original.js", "men.js", "women.js", "questions.js", "match.js", "journey.js"].map(read).join("\n")
   + "\nconst state = {historyAttemptId: 'cultivation-validation-88'};\n" + historyCode
   + "\n;({ state, buildHistorySnapshot, QUESTIONS, DIMENSIONS, TYPES, CHARACTER_IMAGES, ARCHETYPE_NOTES, DAO_NOTES, match, scoresFor, features, offsets })"
 );
@@ -25,6 +25,11 @@ for (const [, , , answers] of QUESTIONS) {
   }
 }
 const cast = Object.values(TYPES).flatMap(Object.values);
+for (const field of ["alias","quote","portrait","strength","risk","misunderstood"]) {
+  assert(cast.every(person => person[field]?.trim()),field);
+  assert.equal(new Set(cast.map(person => person[field])).size,88,field);
+}
+assert.equal(new Set(Object.values(DAO_NOTES).flatMap(notes => Object.values(notes))).size, 88);
 assert.equal(new Set(cast.map(r => r.name)).size, 88);
 assert.equal(new Set(cast.map(r => r.novel)).size, 74);
 let seed = process.argv.includes("--fit") ? 731 : 20260818;
@@ -34,7 +39,7 @@ for (const gender of ["male", "female"]) {
   assert.equal(keys.length, 44);
   for (const k of keys) {
     const person = TYPES[gender][k];
-    assert(person.name && person.alias && person.author && person.portrait && person.fit && person.risk && person.strength && person.quote);
+    assert(person.name && person.author);
     assert(person.tags.length === 3 && person.advices.length === 3);
     assert(ARCHETYPE_NOTES[gender][k].portrait && ARCHETYPE_NOTES[gender][k].situation && DAO_NOTES[gender][k]);
     if (!process.argv.includes("--no-art")) {
@@ -87,7 +92,7 @@ for (const gender of ["male", "female"]) {
     assert.equal(dimensions.length, 8);
     assert.equal(companions.length, 2);
     assert(dimensions.every(([,value]) => value >= 0 && value <= 100));
-    Object.assign(api.state, {gender, lastResult:{companions}});
+    Object.assign(api.state, {gender, answers:best[i], lastResult:{companions}});
     validateSnapshot(api.buildHistorySnapshot(TYPES[gender][key], key, dimensions, ARCHETYPE_NOTES[gender][key]));
     assert(count[i] >= 8000 && count[i] <= 45000, key + ": " + count[i]);
     console.log([TYPES[gender][key].name, count[i], best[i].map(a => "ABCD"[a]).join("")].join("\t"));

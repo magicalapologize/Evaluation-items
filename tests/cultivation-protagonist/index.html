@@ -168,7 +168,21 @@
     <section id="quiz-screen" class="screen"><div class="quiz-wrap"><div class="card quiz-head"><div class="progress-meta"><span class="realm-line"><strong id="realm"></strong><span id="stage-name"></span></span><span id="progress-text">1 / 42</span></div><ol id="journey" aria-label="七段仙途"></ol><div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div></div><div class="card question-card"><div class="scene"><span id="scene-name">机缘</span><span id="question-count">QUESTION 01</span></div><h2 id="question-text" class="question"></h2><div id="answer-list" class="answer-list"></div><div class="quiz-actions"><button id="prev-btn" class="ghost-btn" type="button">上一题</button><span id="realm-flare" aria-hidden="true"></span>
       <button id="motion-btn" class="ghost-btn" type="button" aria-pressed="false">暂停动效</button></div></div></div></section>
 
-    <section id="result-screen" class="screen"><div class="report-wrap"><div class="card result-hero"><div id="result-character-art" class="result-character-art" aria-hidden="true"><img id="result-character-image" alt="" hidden /></div><div class="sigil" aria-hidden="true"></div><h2 id="result-name" class="result-name"></h2><p id="role-title"></p><p id="result-alias" class="result-alias"></p><p id="result-quote" class="result-quote"></p><p id="novel-line" class="novel-line"></p><div id="trait-tags" class="trait-tags"></div></div><div class="card report-card archetype-card"><h2 class="section-title">这个角色是谁？</h2><p id="archetype-meta" class="archetype-meta"></p><div class="archetype-copy"><div class="archetype-block"><h3>原型画像</h3><p id="archetype-portrait"></p></div><div class="archetype-block"><h3>人物处境</h3><p id="archetype-situation"></p></div></div><p class="archetype-foot">看看你们做过哪些相似的选择，也可以想想，换作你会怎么做。</p></div><div class="card report-card"><h2 class="section-title">你的修炼图谱</h2><div class="dimension-layout"><figure class="radar-figure"><div id="dimension-radar"></div><figcaption class="radar-caption">越靠外圈，越偏向每项右侧的做法。两端没有高下之分。</figcaption></figure><div id="dimension-list" class="dimension-list"></div></div></div><div class="card report-card"><h2 class="section-title">你的主角画像</h2><div class="content-grid"><div class="content-box"><h3>角色性格</h3><p id="portrait"></p></div><div class="content-box"><h3>核心优势</h3><p id="strength"></p></div><div class="content-box"><h3>容易卡住的地方</h3><p id="risk"></p></div><div class="content-box"><h3>适合你的修炼场</h3><p id="fit"></p></div></div></div><section id="companions" class="card report-card" hidden><h2 class="section-title">同道之人</h2><div id="companion-list" class="archetype-copy"></div></section><div class="card report-card"><h2 class="section-title">把主角经验带回现实</h2><div id="advice-list" class="advice-list"></div></div><div class="card report-card"><h2 class="section-title">给你的道心提醒</h2><div id="partner-note" class="match-note"></div></div><div class="report-actions"><button id="save-poster-btn" class="report-action-btn save-btn" type="button">保存报告</button><button id="copy-btn" class="report-action-btn copy-result-btn" type="button">复制结果摘要</button><button id="restart-btn" class="report-action-btn" type="button">重新测试</button><button id="cashback-btn" class="report-action-btn cashback-btn" type="button">好评返现</button></div><p class="history-link-row"><a class="history-link" data-history-link href="/history/">查看我的测试记录</a></p><p class="footer-note">本测试用于娱乐与自我观察，不构成小说评价、现实决策或心理诊断建议。主角结果是观察视角，不是固定标签。</p></div></section>
+    <section id="result-screen" class="screen"><div class="report-wrap"><div class="card result-hero"><div id="result-character-art" class="result-character-art" aria-hidden="true"><img id="result-character-image" alt="" hidden /></div><div class="sigil" aria-hidden="true"></div><h2 id="result-name" class="result-name"></h2><p id="role-title"></p><p id="result-alias" class="result-alias"></p><p id="result-quote" class="result-quote"></p><p id="novel-line" class="novel-line"></p><div id="trait-tags" class="trait-tags"></div></div>
+      <section class="card report-card archetype-card">
+        <div id="moment" hidden>
+          <h2 class="section-title"></h2>
+          <p class="journey-body"></p>
+          <p class="journey-insight"></p>
+        </div>
+        <div id="origin"><h2 class="section-title">这个角色是谁？</h2><p id="archetype-meta" class="archetype-meta"></p><div class="archetype-copy"><div class="archetype-block"><h3>原型画像</h3><p id="archetype-portrait"></p></div><div class="archetype-block"><h3>人物处境</h3><p id="archetype-situation"></p></div></div><p class="archetype-foot">看看你们做过哪些相似的选择，也可以想想，换作你会怎么做。</p></div>
+      </section>
+      <div class="card report-card"><h2 class="section-title">你的修炼图谱</h2><div class="dimension-layout"><figure class="radar-figure"><div id="dimension-radar"></div><figcaption class="radar-caption">越靠外圈，越偏向每项右侧的做法。两端没有高下之分。</figcaption></figure><div id="dimension-list" class="dimension-list"></div></div>
+        <div id="reading" class="archetype-block" hidden><h3></h3><p></p></div>
+      </div>
+      <div class="card report-card"><h2 class="section-title">你的主角画像</h2><div class="content-grid"><div class="content-box"><h3>角色性格</h3><p id="portrait"></p></div><div class="content-box"><h3>核心优势</h3><p id="strength"></p></div><div class="content-box"><h3>容易卡住的地方</h3><p id="risk"></p></div><div class="content-box"><h3>适合你的修炼场</h3><p id="fit"></p></div></div></div><section id="companions" class="card report-card" hidden><h2 class="section-title">同道之人</h2><div id="companion-list" class="archetype-copy"></div></section><div class="card report-card"><h2 id="advice-title" class="section-title">把主角经验带回现实</h2><div id="advice-list" class="advice-list"></div></div><div class="card report-card"><h2 class="section-title">给你的道心提醒</h2><div id="partner-note" class="match-note"></div></div>
+      <section id="farewell" hidden><h2 class="section-title">飞升之前</h2><p class="journey-body"></p></section>
+      <div class="report-actions"><button id="save-poster-btn" class="report-action-btn save-btn" type="button">保存报告</button><button id="copy-btn" class="report-action-btn copy-result-btn" type="button">复制结果摘要</button><button id="restart-btn" class="report-action-btn" type="button">重新测试</button><button id="cashback-btn" class="report-action-btn cashback-btn" type="button">好评返现</button></div><p class="history-link-row"><a class="history-link" data-history-link href="/history/">查看我的测试记录</a></p><p class="footer-note">本测试用于娱乐与自我观察，不构成小说评价、现实决策或心理诊断建议。主角结果是观察视角，不是固定标签。</p></div></section>
 
     <div id="poster-modal" class="poster-modal" role="dialog" aria-modal="true" aria-labelledby="poster-title"><div class="poster-panel"><div class="modal-head"><h3 id="poster-title">请长按保存报告</h3><button id="poster-close" class="modal-close" type="button" aria-label="关闭保存报告弹窗">×</button></div><p class="modal-tip">长按下方图片保存到相册，也可以截图分享你的修仙主角结果。</p><div class="poster-preview"><img id="poster-image" alt="修仙小说主角测试结果报告" /></div></div></div>
     <div id="cashback-modal" class="cashback-modal" role="dialog" aria-modal="true" aria-labelledby="cashback-title"><div class="cashback-panel"><div class="modal-head"><h3 id="cashback-title">好评返现</h3><button id="cashback-close" class="modal-close" type="button" aria-label="关闭好评返现弹窗">×</button></div><p class="cashback-copy">五星好评，带 3 张截图，15 字以上就能返 1 元。截图发给店铺客服即可，活动可能随时结束。</p><div class="qr-card"><img src="../../assets/images/wechat-qr.webp" alt="微信二维码" /></div><p class="cashback-note">学习搞钱扫码联系，发送好评截图领取返现。</p></div></div>
@@ -181,6 +195,7 @@
   <script src="./women.js"></script>
   <script src="./questions.js"></script>
   <script src="./match.js"></script>
+  <script src="./journey.js"></script>
   <script src="./role-themes.js"></script>
   <script>
     let activeMember = null;
@@ -210,7 +225,11 @@
 
     function buildHistorySnapshot(result, key, dimensions, archetype) {
       state.historyAttemptId ||= (crypto.randomUUID ? crypto.randomUUID() : `cultivation-${Date.now()}`);
-      return { schemaVersion: 1, attemptId: state.historyAttemptId, productId: "cultivation-protagonist", productTitle: "修仙小说主角测试", result: { name: result.name, subtitle: result.alias, quote: result.quote, icon: result.icon, image: characterImagePath(state.gender, key) }, tags: result.tags, overview: [{ label: "作品", title: result.novel, body: `作者：${result.author}` }], dimensions: dimensions.map(([name, value, left, right]) => ({ name, value, left, right })), sections: [{title:"同道之人", body:"", items:state.lastResult.companions.flat()}, { title: "原型画像", body: archetype.portrait, items: [] }, { title: "人物处境", body: archetype.situation, items: [] }, { title: "主角画像", body: result.portrait, items: [] }, { title: "核心优势", body: result.strength, items: [] }, { title: "容易卡住的地方", body: result.risk, items: [] }, { title: "适合你的修炼场", body: result.fit, items: [] }, { title: "把主角经验带回现实", body: "", items: [...result.advices] }, { title: "给你的道心提醒", body: DAO_NOTES[state.gender][key], items: [] }], disclaimer: "本测试用于娱乐与自我观察，不构成小说评价、现实决策或心理诊断建议。", createdAt: new Date().toISOString() };
+      const journey = journeySections(result, state.answers, dimensions);
+      const usedAxes = new Set();
+      const companions = state.lastResult.companions.map(([title]) =>
+        [title, compareTravelers(result.name,title,usedAxes)]);
+      return { schemaVersion: 1, attemptId: state.historyAttemptId, productId: "cultivation-protagonist", productTitle: "修仙小说主角测试", result: { name: result.name, subtitle: result.alias, quote: result.quote, icon: result.icon, image: characterImagePath(state.gender, key) }, tags: result.tags, overview: [{ label: "作品", title: result.novel, body: `作者：${result.author}` }], dimensions: dimensions.map(([name, value, left, right]) => ({ name, value, left, right })), sections: [...journey, {title:"同道之人", body:"", items:companions.flat()}, { title: "原型画像", body: archetype.portrait, items: [] }, { title: "人物处境", body: archetype.situation, items: [] }, { title: "主角画像", body: result.portrait, items: [] }, { title: "核心优势", body: result.strength, items: [] }, { title: "容易卡住的地方", body: result.risk, items: [] }, { title: result.misunderstood ? "最容易被误解的你" : "适合你的修炼场", body: result.misunderstood || result.fit, items: [] }, { title: "把主角经验带回现实", body: "", items: [...result.advices] }, { title: "给你的道心提醒", body: DAO_NOTES[state.gender][key], items: [] }], disclaimer: "本测试用于娱乐与自我观察，不构成小说评价、现实决策或心理诊断建议。", createdAt: new Date().toISOString() };
     }
     function characterImagePath(gender, key) {
       return `/images/characters/${CHARACTER_IMAGES[gender][key]}.webp?v=20261228-08`;
@@ -224,7 +243,28 @@
         block.className = "archetype-block";
         const title = document.createElement("h3");
         const description = document.createElement("p");
-        title.textContent = items[i];
+        const companion = models[state.gender].find(({person}) =>
+          items[i] === person.name + " · 《" + person.novel + "》");
+        if (companion) {
+          const portrait = document.createElement("span");
+          portrait.className = "companion-portrait";
+          portrait.dataset.character = CHARACTER_IMAGES[state.gender][companion.key];
+          const image = new Image();
+          image.alt = "";
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.onerror = () => portrait.remove();
+          image.src = "../.." + characterImagePath(state.gender, companion.key);
+          portrait.append(image);
+          const label = document.createElement("span");
+          label.textContent = companion.person.name;
+          const novel = document.createElement("small");
+          novel.textContent = "《" + companion.person.novel + "》";
+          label.append(novel);
+          title.append(portrait, label);
+        } else {
+          title.textContent = items[i];
+        }
         description.textContent = items[i + 1];
         block.append(title, description);
         $("companion-list").append(block);
@@ -355,7 +395,7 @@
       const sections = YunduHistoryReplay.sectionMap(snapshot);
       const base = TYPES[gender][key];
       const archetype = ARCHETYPE_NOTES[gender][key];
-      const result = Object.assign({}, base, { name: snapshot.result.name, alias: snapshot.result.subtitle, quote: snapshot.result.quote, icon: snapshot.result.icon, tags: snapshot.tags, portrait: sections.get("主角画像")?.body || base.portrait, strength: sections.get("核心优势")?.body || base.strength, risk: sections.get("容易卡住的地方")?.body || base.risk, fit: sections.get("适合你的修炼场")?.body || base.fit, advices: sections.get("把主角经验带回现实")?.items || base.advices });
+      const result = Object.assign({}, base, { name: snapshot.result.name, alias: snapshot.result.subtitle, quote: snapshot.result.quote, icon: snapshot.result.icon, tags: snapshot.tags, portrait: sections.get("主角画像")?.body || base.portrait, strength: sections.get("核心优势")?.body || base.strength, risk: sections.get("容易卡住的地方")?.body || base.risk, fit: sections.get("最容易被误解的你")?.body || sections.get("适合你的修炼场")?.body || base.fit || base.misunderstood, advices: sections.get("把主角经验带回现实")?.items || base.advices });
       const dimensions = YunduHistoryReplay.dimensionTuples(snapshot);
       state.lastResult = { result, key, dimensions };
       $("result-character-image").src = "../.." + characterImagePath(gender, key);
@@ -366,6 +406,27 @@
       const author = document.createElement("span");
       author.textContent = "作者：" + result.author;
       $("novel-line").replaceChildren("出自《" + result.novel + "》 ", author);
+      const revised = sections.has("最容易被误解的你");
+      const moment = sections.get("仙途回望");
+      const reading = sections.get("命盘解读");
+      const farewell = sections.get("飞升之前");
+      $("moment").hidden = !moment;
+      $("moment").querySelector("h2").textContent = "你最像" + result.name + "的那一刻";
+      $("moment").querySelector(".journey-body").textContent = moment?.body || "";
+      $("moment").querySelector(".journey-insight").textContent = moment?.items[0] || "";
+      $("reading").hidden = !reading;
+      $("reading").querySelector("h3").textContent = reading ? "命盘解读 · " + reading.items[0] : "";
+      $("reading").querySelector("p").textContent = reading?.body || "";
+      $("farewell").hidden = !farewell;
+      $("farewell").querySelector("p").textContent = farewell?.body || "";
+      $("origin").querySelector("h2").textContent = revised ? "原著中的" + result.name : "这个角色是谁？";
+      $("origin").querySelector(".archetype-foot").hidden = revised;
+      $("archetype-meta").hidden = revised;
+      $("advice-title").textContent = revised ? "若你也在走" + result.name + "的路" : "把主角经验带回现实";
+      $("portrait").previousElementSibling.textContent = revised ? "你在人前的模样" : "角色性格";
+      $("strength").previousElementSibling.textContent = revised ? "你真正的天赋" : "核心优势";
+      $("risk").previousElementSibling.textContent = revised ? "你的心魔" : "容易卡住的地方";
+      $("fit").previousElementSibling.textContent = revised ? "最容易被误解的你" : "适合你的修炼场";
       $("archetype-meta").textContent = `《${result.novel}》 · 作者：${result.author}`;
       $("archetype-portrait").textContent = sections.get("原型画像")?.body || archetype.portrait;
       $("archetype-situation").textContent = sections.get("人物处境")?.body || archetype.situation;
